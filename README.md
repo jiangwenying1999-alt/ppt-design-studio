@@ -31,6 +31,7 @@
 ## 核心能力
 
 - **四大作业模式**：覆盖从零新建、整套重构、单页无损精修到 `500MB+` 超大母版零损耗替换。
+- **多源文档一键事实抽取（Stage 0）**：通过 `scripts/extract_sources.py` 将 `.pdf` / `.docx` / `.xlsx` / `.pptx` / `.md` / `.csv` / `.html` 自动解析为结构化 `FACT_SOURCES` 清单与指标锚点，直接对接 `strict` 事实核查。
 - **12 列瑞士模块化栅格 + Gestalt / CRAP 视觉原则**：告别“AI 味胶囊堆砌、重灰底板、隐形阴影与伪工程线”。
 - **双语严格锁定与 Good Rag 断行控制**：OOXML `<a:latin>` / `<a:ea>` / `<a:cs>` 字体硬锁定、`H1–H5 + note` 字阶体系（`H2` 零漂移）、禁末行孤字与阶梯边缘。
 - **原生可编辑图形与数据图表**：纯矢量 `p:cxnSp` 连接线、原生 `<c:chart>` 数据图表与 Iconify 多库图标缓存（`ph` / `lucide` / `tabler` / `icon-park-outline`）。
@@ -104,6 +105,7 @@ ppt-design-studio/
 │   ├── styles/                                        # 5 套内置 Style Token JSON
 │   └── icon_cache/                                    # 500+ 本地缓存 SVG/PNG 矢量图标
 └── scripts/                                           # 确定性构建、渲染与审计工具链
+    ├── extract_sources.py                             # Stage 0 多格式文档事实抽取（PDF/DOCX/XLSX/PPTX 等）
     ├── pptx_core.py                                   # 核心封装、双语锁字与版本管理
     ├── infographics.py                                # 原生可编辑矢量信息图组件库
     ├── icons.py                                       # Iconify 多库批量预取与渲染引擎
@@ -116,6 +118,14 @@ ppt-design-studio/
 ---
 
 ## 快速上手（CLI 工具链）
+
+### 0. 多源文档抽取 `FACT_SOURCES`（PDF / Word / Excel / PPTX / Markdown）
+```powershell
+python scripts/extract_sources.py `
+  --inputs ./client_docs report.pdf data.xlsx `
+  --out-json fact_sources.json `
+  --out-md fact_sources.md
+```
 
 ### 1. 校验 Style Token
 ```powershell

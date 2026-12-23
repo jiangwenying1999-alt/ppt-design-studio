@@ -38,9 +38,13 @@ Deterministic 6-stage PowerPoint engineering pipeline supporting **Mode A (Creat
 
 ## Six-Stage Deterministic Workflow
 
-### Stage 0: Triage & Copy Policy
+### Stage 0: Triage, Source Ingestion & Copy Policy
 - Identify mode: **Mode A** (new deck), **Mode B** (full refactor), **Mode B+** (in-place co-edit of specific slides—read `engineering_gotchas_and_inplace_editing.md` first), **Mode B++** (`500MB+` zero-loss icon patch via `scripts/patch_icons_inplace.py`), or **Standalone Replacement Pack** (compact `.pptx` + slide mapping when master deck is huge or user-locked).
-- Lock `lang_mode` (`zh` | `en` | `en-zh` | `zh-en`) and `copy_policy = strict`. For Mode B, extract baseline copy manifest first (`pptx_core.extract_deck_copy_manifest`).
+- **Multi-Format `FACT_SOURCES` Ingestion**: When the user supplies heterogeneous source files (`.pdf`, `.docx`, `.xlsx`, `.pptx`, `.md`, `.txt`, `.csv`, `.json`, `.html`), run `scripts/extract_sources.py` first to generate a verified `fact_sources.json` (+ Markdown digest) with deduplicated numeric/date anchors before drafting slides:
+  ```powershell
+  python "C:\Users\admin\.agents\skills\ppt-design-studio\scripts\extract_sources.py" --inputs "<file_or_dir>" --out-json "<fact_sources.json>" --out-md "<fact_sources.md>"
+  ```
+- Lock `lang_mode` (`zh` | `en` | `en-zh` | `zh-en`) and `copy_policy = strict`. For Mode B, extract baseline copy manifest first (`pptx_core.extract_deck_copy_manifest` or `extract_sources.py`).
 - **3-Slide Sample-First Gate**: For Mode A decks of `8+` slides, build **3 heterogeneous representative native slides** (e.g., Strategy/Analytical, Relationship/Diagram, Immersive/Hero) + 1 montage sheet to lock Visual DNA before batch-generating the full deck.
 
 ### Stage 1: Style Token & Visual DNA Resolution
