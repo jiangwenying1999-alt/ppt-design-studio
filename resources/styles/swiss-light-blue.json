@@ -1,0 +1,90 @@
+{
+  "id": "swiss-light-blue",
+  "name": "Swiss Light Editorial Blue",
+  "copy_policy_default": "strict",
+  "canvas": {
+    "width_in": 13.333,
+    "height_in": 7.5,
+    "aspect": "16:9"
+  },
+  "grid": {
+    "margin_left": 0.72,
+    "margin_right": 0.72,
+    "margin_top": 0.36,
+    "margin_bottom": 0.38,
+    "columns": 12,
+    "gutter": 0.22,
+    "logo_box": {
+      "left": 0.56,
+      "top": 0.26,
+      "height": 0.42
+    },
+    "title_top": 0.84,
+    "content_top": 1.92,
+    "footer_top": 7.05
+  },
+  "palette": {
+    "bg_canvas": "#FFFFFF",
+    "bg_surface": "#F4F7FA",
+    "bg_surface_alt": "#EBEBEB",
+    "brand_primary": "#2C9FD9",
+    "brand_secondary": "#1A6EA8",
+    "accent": "#0EA5E9",
+    "text_primary": "#1A1D21",
+    "text_secondary": "#525B66",
+    "text_muted": "#8A94A0",
+    "text_on_brand": "#FFFFFF",
+    "divider": "#DCE3EA",
+    "chart_series": [
+      "#2C9FD9",
+      "#1A6EA8",
+      "#5BB8E8",
+      "#0F4C75",
+      "#94A3B8"
+    ]
+  },
+  "typography": {
+    "latin_font": "Inter",
+    "cjk_font": "HarmonyOS Sans SC",
+    "fallback_latin": "Arial",
+    "fallback_cjk": "Microsoft YaHei",
+    "scale": {
+      "cover_title": { "en": 38, "zh": 24 },
+      "slide_title": { "en": 26, "zh": 10 },
+      "section_kicker": { "en": 11, "zh": 10 },
+      "card_title": { "en": 16, "zh": 11.5 },
+      "body": { "en": 11.5, "zh": 9.5 },
+      "caption": { "en": 9.5, "zh": 8.5 },
+      "kpi_number": { "en": 34, "zh": 34 }
+    },
+    "headings": {
+      "h1":   { "en": 38.0, "zh": 20.0, "zh_only": 34.0, "bold": true,  "role": "Cover / Section Divider Title" },
+      "h2":   { "en": 26.0, "zh": 10.0, "zh_only": 24.0, "bold": true,  "role": "Content Slide Main Title (title_main, strict 0-drift)" },
+      "h3":   { "en": 19.0, "zh": 10.5, "zh_only": 18.0, "bold": true,  "role": "Core Module / Zone Heading" },
+      "h4":   { "en": 14.5, "zh": 8.5,  "zh_only": 14.0, "bold": true,  "role": "Card Title / Lead Heading" },
+      "h5":   { "en": 9.5,  "zh": 7.5,  "zh_only": 10.5, "bold": true,  "role": "List Item / Bullet Heading / Kicker" },
+      "note": { "en": 7.0,  "zh": 6.5,  "zh_only": 7.5,  "bold": false, "role": "Annotation / Footnote / Data Source / Footer" }
+    },
+    "bilingual_rules": {
+      "merge_single_box": true,
+      "line_spacing": 1.0,
+      "secondary_space_before_pt": 3.0,
+      "primary_bold_body": true,
+      "max_en_body_width_in": 4.6
+    }
+  },
+  "chrome": {
+    "card_radius_adj": 0.04,
+    "show_slide_number": false,
+    "strip_decorative_stars": true,
+    "strip_redundant_index_prefix": true,
+    "header_running_label": true,
+    "clip_ambient_layers_to_canvas": true,
+    "ambient_glow": {
+      "enabled": true,
+      "color": "#2C9FD9",
+      "corner": "top_right",
+      "opacity": 0.24
+    }
+  }
+}
