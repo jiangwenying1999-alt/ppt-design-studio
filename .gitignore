@@ -3,9 +3,6 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Auto-generated icon cache
-resources/icon_cache/
-
 # Environment & secrets
 .env
 .env.*
